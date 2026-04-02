@@ -1,0 +1,198 @@
+<section class="inventory-page">
+  <header class="inventory-header">
+    <div class="inventory-heading">
+      <h1>Inventory</h1>
+      <p>Manage your products and stock levels</p>
+    </div>
+    <app-button label="Add Product" icon="plus" size="sm"></app-button>
+  </header>
+
+  <div class="stats-grid">
+    <article class="stat-card">
+      <div class="stat-icon purple">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 7.6A2.6 2.6 0 0 1 6.6 5h10.8A2.6 2.6 0 0 1 20 7.6v.8A2.6 2.6 0 0 1 17.4 11H17v5.4a2.6 2.6 0 0 1-2.6 2.6H9.6A2.6 2.6 0 0 1 7 16.4V11h-.4A2.6 2.6 0 0 1 4 8.4v-.8Zm2.6-.6a.6.6 0 0 0-.6.6v.8a.6.6 0 0 0 .6.6h10.8a.6.6 0 0 0 .6-.6v-.8a.6.6 0 0 0-.6-.6H6.6Z"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <strong>{{ totalProducts() }}</strong>
+        <span>Total Products</span>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon green">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <strong>{{ inStockCount() }}</strong>
+        <span>In Stock</span>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon amber">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.8-3l-8.5-14.1a2 2 0 0 0-3.5 0Z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <strong>{{ lowStockCount() }}</strong>
+        <span>Low Stock</span>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon red">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="15" y1="9" x2="9" y2="15"/>
+          <line x1="9" y1="9" x2="15" y2="15"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <strong>{{ outOfStockCount() }}</strong>
+        <span>Out of Stock</span>
+      </div>
+    </article>
+  </div>
+
+  <section class="table-shell">
+    <div class="table-toolbar">
+      <label class="search-control">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          type="text"
+          placeholder="Search by name or SKU..."
+          [value]="searchTerm()"
+          (input)="onSearch($event)"
+        />
+      </label>
+
+      <div class="toolbar-right">
+        <div class="category-pills">
+          @for (category of categories(); track category) {
+            <button
+              type="button"
+              class="ghost-chip"
+              [class.active]="selectedCategory() === category"
+              (click)="setCategory(category)"
+            >
+              {{ category }}
+            </button>
+          }
+        </div>
+
+        <div class="status-pills">
+          <button type="button" class="status-chip" [class.active]="selectedStatus() === 'All'" (click)="setStatus('All')">
+            All
+          </button>
+          <button type="button" class="status-chip" [class.active]="selectedStatus() === 'In Stock'" (click)="setStatus('In Stock')">
+            In Stock
+          </button>
+          <button type="button" class="status-chip" [class.active]="selectedStatus() === 'Low Stock'" (click)="setStatus('Low Stock')">
+            Low Stock
+          </button>
+          <button type="button" class="status-chip" [class.active]="selectedStatus() === 'Out of Stock'" (click)="setStatus('Out of Stock')">
+            Out of Stock
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="inventory-table-wrap">
+      <table class="inventory-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>SKU</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Supplier</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of filteredProducts(); track product.id) {
+            <tr>
+              <td>
+                <div class="product-meta">
+                  <div class="product-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M4 7.6A2.6 2.6 0 0 1 6.6 5h10.8A2.6 2.6 0 0 1 20 7.6v.8A2.6 2.6 0 0 1 17.4 11H17v5.4a2.6 2.6 0 0 1-2.6 2.6H9.6A2.6 2.6 0 0 1 7 16.4V11h-.4A2.6 2.6 0 0 1 4 8.4v-.8Zm2.6-.6a.6.6 0 0 0-.6.6v.8a.6.6 0 0 0 .6.6h10.8a.6.6 0 0 0 .6-.6v-.8a.6.6 0 0 0-.6-.6H6.6Z"/>
+                    </svg>
+                  </div>
+                  <div class="product-text">
+                    <strong>{{ product.name }}</strong>
+                    <span>Updated {{ product.updatedAt }}</span>
+                  </div>
+                </div>
+              </td>
+              <td><span class="category-pill">{{ product.category }}</span></td>
+              <td>{{ product.sku }}</td>
+              <td class="price">{{ formatPrice(product.price) }}</td>
+              <td>
+                <div class="stock-cell">
+                  <span [class.low]="product.status === 'Low Stock'" [class.out]="product.status === 'Out of Stock'">{{ product.stock }}</span>
+                  <div class="stock-track">
+                    <div
+                      class="stock-fill"
+                      [class.low]="product.status === 'Low Stock'"
+                      [class.out]="product.status === 'Out of Stock'"
+                      [style.width]="stockBarWidth(product.stock)"
+                    ></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="status-pill" [attr.data-status]="product.status">
+                  <span class="dot"></span>
+                  {{ product.status }}
+                </span>
+              </td>
+              <td>{{ product.supplier }}</td>
+              <td>
+                <div class="actions">
+                  <button type="button" class="icon-action" aria-label="View product">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2.1 12S5.5 5 12 5s9.9 7 9.9 7-3.4 7-9.9 7S2.1 12 2.1 12Z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="icon-action" aria-label="Edit product">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20h9"/>
+                      <path d="m16.5 3.5 4 4L7 21H3v-4L16.5 3.5z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="icon-action danger" aria-label="Delete product">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="3 6 5 6 21 6"/>
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+                      <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8" class="empty-state">
+                No products match your selected filters.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

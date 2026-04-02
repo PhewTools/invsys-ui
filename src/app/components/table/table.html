@@ -1,0 +1,135 @@
+<div class="table-container">
+  <div class="toolbar">
+    <div class="search-wrapper">
+      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+        type="text"
+        class="search-input"
+        [placeholder]="searchPlaceholder()"
+        [value]="searchQuery()"
+        (input)="onSearch($event)"
+      />
+    </div>
+
+    @if (filters().length) {
+      <div class="filter-group">
+        @for (filter of filters(); track filter) {
+          <button
+            class="filter-chip"
+            [class.active]="activeFilter() === filter"
+            (click)="setFilter(filter)"
+          >
+            {{ filter }}
+          </button>
+        }
+      </div>
+    }
+
+    <button class="filter-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+      </svg>
+      Filter
+    </button>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          @for (col of columns(); track col.key) {
+            <th [class]="'align-' + (col.align ?? 'left')">{{ col.header }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of filteredData(); track row[trackBy()]) {
+          <tr>
+            @for (col of columns(); track col.key) {
+              <td [class]="'align-' + (col.align ?? 'left')">
+                @switch (col.type ?? 'text') {
+
+                  @case ('avatar') {
+                    <div class="cell-avatar">
+                      <span
+                        class="avatar"
+                        [style.background]="cellValue(row, col.colorKey ?? '')"
+                      >
+                        {{ cellValue(row, col.initialsKey ?? '') }}
+                      </span>
+                      <div class="avatar-text">
+                        <span class="avatar-title">{{ cellValue(row, col.key) }}</span>
+                        @if (col.subtitleKey) {
+                          <span class="avatar-sub">{{ col.subtitlePrefix ?? '' }} {{ cellValue(row, col.subtitleKey) }}</span>
+                        }
+                      </div>
+                    </div>
+                  }
+
+                  @case ('contact') {
+                    <div class="cell-contact">
+                      <div class="contact-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2" y="4" width="20" height="16" rx="2"/>
+                          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                        </svg>
+                        <span>{{ cellValue(row, col.key) }}</span>
+                      </div>
+                      @if (col.secondaryKey) {
+                        <div class="contact-row">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                          </svg>
+                          <span>{{ cellValue(row, col.secondaryKey) }}</span>
+                        </div>
+                      }
+                    </div>
+                  }
+
+                  @case ('location') {
+                    <div class="cell-location">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="10" r="3"/>
+                        <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/>
+                      </svg>
+                      <span>{{ cellValue(row, col.key) }}</span>
+                    </div>
+                  }
+
+                  @case ('currency') {
+                    <span class="cell-currency">{{ formatCurrency(row, col.key) }}</span>
+                  }
+
+                  @case ('number') {
+                    <span class="cell-number">{{ cellValue(row, col.key) }}</span>
+                  }
+
+                  @case ('actions') {
+                    <button class="action-btn" aria-label="More actions" (click)="onActionClick(row)">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="5" r="1"/>
+                        <circle cx="12" cy="12" r="1"/>
+                        <circle cx="12" cy="19" r="1"/>
+                      </svg>
+                    </button>
+                  }
+
+                  @default {
+                    {{ cellValue(row, col.key) }}
+                  }
+                }
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td [attr.colspan]="columns().length" class="empty-state">No results found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

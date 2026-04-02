@@ -1,0 +1,426 @@
+:host {
+  display: block;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.inventory-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.inventory-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.inventory-heading h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.65rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.inventory-heading p {
+  margin: 0.2rem 0 0;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: #fff;
+  border: 1px solid #eef2f7;
+  border-radius: 16px;
+  padding: 0.95rem 1rem;
+  box-shadow: 0 10px 22px rgba(2, 8, 23, 0.03);
+}
+
+.stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.stat-icon.purple {
+  color: #6366f1;
+  background: #eef2ff;
+}
+
+.stat-icon.green {
+  color: #10b981;
+  background: #ecfdf5;
+}
+
+.stat-icon.amber {
+  color: #f59e0b;
+  background: #fffbeb;
+}
+
+.stat-icon.red {
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+.stat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-content strong {
+  color: #0f172a;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-content span {
+  margin-top: 0.25rem;
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.table-shell {
+  background: #fff;
+  border: 1px solid #eef2f7;
+  border-radius: 16px;
+  box-shadow: 0 14px 30px rgba(2, 8, 23, 0.04);
+}
+
+.table-toolbar {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 0.9rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.search-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 280px;
+  flex: 1;
+  max-width: 560px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0 0.75rem;
+  background: #fff;
+  color: #94a3b8;
+}
+
+.search-control:focus-within {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.search-control input {
+  border: none;
+  outline: none;
+  font-size: 0.85rem;
+  color: #0f172a;
+  width: 100%;
+  height: 38px;
+  background: transparent;
+}
+
+.search-control input::placeholder {
+  color: #94a3b8;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.category-pills,
+.status-pills {
+  display: inline-flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.ghost-chip,
+.status-chip {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #475569;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.4rem 0.65rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ghost-chip:hover,
+.status-chip:hover {
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.ghost-chip.active,
+.status-chip.active {
+  background: #4f46e5;
+  color: #fff;
+  border-color: #4f46e5;
+}
+
+.inventory-table-wrap {
+  overflow-x: auto;
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 960px;
+}
+
+.inventory-table thead th {
+  text-align: left;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.85rem 0.9rem;
+  white-space: nowrap;
+}
+
+.inventory-table tbody td {
+  padding: 0.85rem 0.9rem;
+  border-top: 1px solid #f8fafc;
+  font-size: 0.88rem;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.product-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.product-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2ff;
+  color: #6366f1;
+  flex-shrink: 0;
+}
+
+.product-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.product-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-text strong {
+  font-size: 0.9rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.product-text span {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #475569;
+  background: #f1f5f9;
+}
+
+.price {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.stock-cell {
+  min-width: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stock-cell > span {
+  color: #0f172a;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stock-cell > span.low {
+  color: #d97706;
+}
+
+.stock-cell > span.out {
+  color: #ef4444;
+}
+
+.stock-track {
+  width: 60px;
+  height: 4px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.stock-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #14b8a6;
+}
+
+.stock-fill.low {
+  background: #f59e0b;
+}
+
+.stock-fill.out {
+  background: #ef4444;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  white-space: nowrap;
+}
+
+.status-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.status-pill[data-status='In Stock'] {
+  color: #059669;
+  background: #dcfce7;
+}
+
+.status-pill[data-status='In Stock'] .dot {
+  background: #10b981;
+}
+
+.status-pill[data-status='Low Stock'] {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.status-pill[data-status='Low Stock'] .dot {
+  background: #f59e0b;
+}
+
+.status-pill[data-status='Out of Stock'] {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.status-pill[data-status='Out of Stock'] .dot {
+  background: #ef4444;
+}
+
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.icon-action {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  color: #94a3b8;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.icon-action:hover {
+  background: #f8fafc;
+  color: #475569;
+}
+
+.icon-action.danger:hover {
+  background: #fef2f2;
+  color: #ef4444;
+}
+
+.empty-state {
+  text-align: center;
+  color: #64748b;
+  padding: 1.5rem;
+}
+
+@media (max-width: 1180px) {
+  .inventory-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .table-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-control {
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar-right {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

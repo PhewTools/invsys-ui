@@ -1,0 +1,19 @@
+<div class="app-layout">
+  <app-sidebar
+    [collapsed]="sidebarCollapsed()"
+    [userName]="currentUserName()"
+    [userEmail]="currentUserEmail()"
+    [userInitials]="currentUserInitials()"
+  />
+  <div class="main-wrapper">
+    <app-top-bar
+      [userName]="currentUserName()"
+      [userInitials]="currentUserInitials()"
+      (menuToggle)="toggleSidebar()"
+      (logout)="onLogout()"
+    />
+    <main class="main-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

@@ -1,0 +1,139 @@
+<section class="reports-page">
+  <header class="page-head">
+    <div>
+      <h1>Reports &amp; Analytics</h1>
+      <p>Business performance insights for 2026</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="year-chip">2026</button>
+      <app-button label="Download Report" icon="download" size="sm"></app-button>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    @for (metric of metrics(); track metric.label) {
+      <article class="kpi-card">
+        <div class="kpi-value">{{ metric.value }}</div>
+        <div class="kpi-label">{{ metric.label }}</div>
+        <div class="kpi-trend" [class.down]="metric.trendDirection === 'down'">{{ metric.trend }}</div>
+      </article>
+    }
+  </div>
+
+  <section class="panel main-chart">
+    <div class="panel-head">
+      <div>
+        <h2>Revenue vs Cost vs Profit</h2>
+        <p>Full year comparison 2026</p>
+      </div>
+      <div class="legend">
+        <span><i class="dot revenue"></i>Revenue</span>
+        <span><i class="dot cost"></i>Cost</span>
+        <span><i class="dot profit"></i>Profit</span>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="y-axis">
+        <span>$10k</span>
+        <span>$7k</span>
+        <span>$5k</span>
+        <span>$2k</span>
+        <span>$0k</span>
+      </div>
+      <div class="chart-main">
+        <svg viewBox="0 0 920 190" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="reports-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4f8ff9" stop-opacity="0.22"></stop>
+              <stop offset="100%" stop-color="#4f8ff9" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          <polygon points="20,132 100,116 180,108 260,126 340,121 420,142 500,138 580,150 660,158 740,166 820,162 900,172 900,190 20,190" fill="url(#reports-fill)"></polygon>
+          <polyline [attr.points]="revenueLine" class="line revenue"></polyline>
+          <polyline [attr.points]="costLine" class="line cost"></polyline>
+          <polyline [attr.points]="profitLine" class="line profit"></polyline>
+        </svg>
+        <div class="x-axis">
+          @for (m of months; track m) {
+            <span>{{ m }}</span>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="secondary-grid">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Category Revenue by Quarter</h2>
+          <p>2026 quarterly performance</p>
+        </div>
+        <div class="mini-legend">
+          <span><i class="dot q1"></i>Q1</span>
+          <span><i class="dot q2"></i>Q2</span>
+          <span><i class="dot q3"></i>Q3</span>
+          <span><i class="dot q4"></i>Q4</span>
+        </div>
+      </div>
+      <div class="category-bars">
+        <div class="category-col"><div class="bar"></div><span>Electronics</span></div>
+        <div class="category-col"><div class="bar"></div><span>Apparel</span></div>
+        <div class="category-col"><div class="bar"></div><span>Home &amp; Garden</span></div>
+        <div class="category-col"><div class="bar"></div><span>Sports</span></div>
+        <div class="category-col"><div class="bar"></div><span>Health</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Sales by Region</h2>
+          <p>Geographic distribution</p>
+        </div>
+      </div>
+      <div class="region-wrap">
+        <div class="ring" [style.background]="regionRingGradient()">
+          <div class="ring-hole"></div>
+        </div>
+        <ul class="region-list">
+          @for (region of regions(); track region.region) {
+            <li>
+              <span class="region-name"><i class="dot" [style.background]="region.color"></i>{{ region.region }}</span>
+              <strong>{{ region.value }}%</strong>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel conversion-panel">
+    <div class="panel-head">
+      <div>
+        <h2>Conversion Rate Trend</h2>
+        <p>Monthly conversion rate (%) for 2026</p>
+      </div>
+      <span class="delta-badge">+ 2.5% YoY</span>
+    </div>
+    <div class="chart-main compact">
+      <svg viewBox="0 0 920 160" preserveAspectRatio="none">
+        <polyline [attr.points]="conversionLine" class="line profit"></polyline>
+        @for (point of conversionLine.split(' '); track $index) {
+          <circle
+            [attr.cx]="point.split(',')[0]"
+            [attr.cy]="point.split(',')[1]"
+            r="2.5"
+            fill="#10b981"
+          ></circle>
+        }
+      </svg>
+      <div class="x-axis">
+        @for (m of months; track m) {
+          <span>{{ m }}</span>
+        }
+      </div>
+    </div>
+  </section>
+</section>

@@ -1,0 +1,326 @@
+:host {
+  display: block;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.reports-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.page-head h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.55rem;
+}
+
+.page-head p {
+  margin: 0.2rem 0 0;
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.year-chip {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #475569;
+  border-radius: 10px;
+  padding: 0.43rem 0.7rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.kpi-card {
+  background: #fff;
+  border: 1px solid #edf2f7;
+  border-radius: 12px;
+  padding: 0.62rem 0.72rem;
+}
+
+.kpi-value {
+  color: #0f172a;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.kpi-label {
+  margin-top: 0.12rem;
+  color: #64748b;
+  font-size: 0.74rem;
+}
+
+.kpi-trend {
+  margin-top: 0.18rem;
+  color: #059669;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.kpi-trend.down {
+  color: #dc2626;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #edf2f7;
+  border-radius: 14px;
+}
+
+.panel-head {
+  padding: 0.75rem 0.9rem 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.panel-head h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.05rem;
+}
+
+.panel-head p {
+  margin: 0.12rem 0 0;
+  color: #94a3b8;
+  font-size: 0.74rem;
+}
+
+.legend,
+.mini-legend {
+  display: inline-flex;
+  gap: 0.7rem;
+  align-items: center;
+  color: #64748b;
+  font-size: 0.7rem;
+}
+
+.legend span,
+.mini-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.revenue,
+.dot.q1 {
+  background: #5b62ff;
+}
+
+.dot.cost,
+.dot.q2 {
+  background: #8a5bff;
+}
+
+.dot.profit,
+.dot.q3 {
+  background: #10b981;
+}
+
+.dot.q4 {
+  background: #f59e0b;
+}
+
+.chart-wrap {
+  padding: 0.25rem 0.9rem 0.65rem;
+  display: flex;
+  gap: 0.55rem;
+}
+
+.y-axis {
+  min-width: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 0.68rem;
+  padding-bottom: 1rem;
+}
+
+.chart-main {
+  flex: 1;
+}
+
+.chart-main svg {
+  width: 100%;
+  height: 170px;
+}
+
+.line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line.revenue {
+  stroke: #5b62ff;
+}
+
+.line.cost {
+  stroke: #8a5bff;
+}
+
+.line.profit {
+  stroke: #10b981;
+}
+
+.x-axis {
+  display: flex;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 0.68rem;
+}
+
+.secondary-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 0.75rem;
+}
+
+.category-bars {
+  height: 170px;
+  padding: 0.45rem 0.9rem 0.8rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.7rem;
+  align-items: end;
+}
+
+.category-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.bar {
+  width: 100%;
+  height: 12px;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(90deg, #d9d7ff, #f0efff);
+}
+
+.category-col span {
+  color: #94a3b8;
+  font-size: 0.66rem;
+}
+
+.region-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.6rem 0.9rem 0.9rem;
+}
+
+.ring {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ring-hole {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+}
+
+.region-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  width: 100%;
+}
+
+.region-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  color: #334155;
+  font-size: 0.73rem;
+}
+
+.region-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.conversion-panel .panel-head {
+  align-items: center;
+}
+
+.delta-badge {
+  color: #059669;
+  background: #ecfdf5;
+  border-radius: 999px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.chart-main.compact {
+  padding: 0.3rem 0.9rem 0.65rem;
+}
+
+.chart-main.compact svg {
+  height: 128px;
+}
+
+@media (max-width: 1220px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .secondary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .kpi-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .page-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

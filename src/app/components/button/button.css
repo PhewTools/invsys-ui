@@ -1,0 +1,62 @@
+:host {
+  display: inline-flex;
+}
+
+.app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: none;
+  border-radius: 14px;
+  padding: 0.72rem 1.35rem;
+  background: #4f5dff;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(79, 93, 255, 0.25);
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app-button.sm {
+  border-radius: 11px;
+  padding: 0.48rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.app-button.sm .icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.app-button.with-icon {
+  padding-left: 1.1rem;
+}
+
+.app-button.with-icon.sm {
+  padding-left: 0.78rem;
+}
+
+.app-button:hover {
+  background: #4352ff;
+  box-shadow: 0 10px 22px rgba(79, 93, 255, 0.32);
+}
+
+.app-button:active {
+  transform: translateY(1px);
+}
+
+.app-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  box-shadow: none;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,119 @@
+<section class="customers-page">
+  <header class="customers-header">
+    <div class="customers-heading">
+      <h1>Customers</h1>
+      <p>Manage your customer base and relationships</p>
+    </div>
+    <app-button label="Add Customer" icon="plus" size="sm"></app-button>
+  </header>
+
+  <div class="stats-grid">
+    <article class="stat-card">
+      <div class="icon blue">👥</div>
+      <div class="stat-content">
+        <strong>{{ totalCustomers() }}</strong>
+        <span>Total Customers</span>
+      </div>
+    </article>
+    <article class="stat-card">
+      <div class="icon green">$</div>
+      <div class="stat-content">
+        <strong>{{ totalRevenue() }}</strong>
+        <span>Total Revenue</span>
+      </div>
+    </article>
+    <article class="stat-card">
+      <div class="icon purple">◔</div>
+      <div class="stat-content">
+        <strong>{{ avgOrderValue() }}</strong>
+        <span>Avg. Order Value</span>
+      </div>
+    </article>
+    <article class="stat-card">
+      <div class="icon amber">★</div>
+      <div class="stat-content">
+        <strong>{{ premiumCustomers() }}</strong>
+        <span>Premium Customers</span>
+      </div>
+    </article>
+  </div>
+
+  <section class="table-shell">
+    <div class="table-toolbar">
+      <label class="search-control">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          type="text"
+          placeholder="Search customers..."
+          [value]="searchTerm()"
+          (input)="onSearch($event)"
+        />
+      </label>
+
+      <div class="toolbar-right">
+        <div class="tier-chips">
+          <button type="button" [class.active]="activeTier() === 'All'" (click)="setTier('All')">All</button>
+          <button type="button" [class.active]="activeTier() === 'Platinum'" (click)="setTier('Platinum')">Platinum</button>
+          <button type="button" [class.active]="activeTier() === 'Gold'" (click)="setTier('Gold')">Gold</button>
+          <button type="button" [class.active]="activeTier() === 'Silver'" (click)="setTier('Silver')">Silver</button>
+          <button type="button" [class.active]="activeTier() === 'Bronze'" (click)="setTier('Bronze')">Bronze</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="customers-table">
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>ID</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (customer of filteredCustomers(); track customer.id) {
+            <tr>
+              <td>
+                <div class="customer-cell">
+                  <span class="avatar">{{ initials(customer.name) }}</span>
+                  <div class="customer-meta">
+                    <strong>{{ customer.name }}</strong>
+                    <span>Customer</span>
+                  </div>
+                </div>
+              </td>
+              <td>{{ customer.phone }}</td>
+              <td>{{ customer.email }}</td>
+              <td class="customer-id">{{ customer.id }}</td>
+              <td>
+                <div class="actions">
+                  <button type="button" class="icon-action" aria-label="View customer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2.1 12S5.5 5 12 5s9.9 7 9.9 7-3.4 7-9.9 7S2.1 12 2.1 12Z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="icon-action" aria-label="Edit customer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20h9"/>
+                      <path d="m16.5 3.5 4 4L7 21H3v-4L16.5 3.5z"/>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty-state">No customers match your search.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

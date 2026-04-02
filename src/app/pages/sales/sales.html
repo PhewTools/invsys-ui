@@ -1,0 +1,173 @@
+<section class="sales-page">
+  <header class="page-head">
+    <div>
+      <h1>Sales</h1>
+      <p>Track orders, revenue, and transactions</p>
+    </div>
+    <app-button label="Export Orders" icon="download" size="sm"></app-button>
+  </header>
+
+  <div class="stats-grid">
+    @for (metric of metrics(); track metric.label) {
+      <article class="stat-card">
+        <div class="metric-top">
+          <span class="metric-icon" [attr.data-tone]="metric.tone">
+            @switch (metric.icon) {
+              @case ('trend') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                  <polyline points="17 6 23 6 23 12"/>
+                </svg>
+              }
+              @case ('orders') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11V6a3 3 0 1 1 6 0v5"/>
+                  <path d="M5 10h14l-1.2 10.5a2 2 0 0 1-2 1.5H8.2a2 2 0 0 1-2-1.5L5 10Z"/>
+                </svg>
+              }
+              @case ('revenue') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.5" y="4" width="19" height="16" rx="2"/>
+                  <path d="M2.5 9.5h19"/>
+                </svg>
+              }
+              @case ('clock') {
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polyline points="12 7 12 12 16 14"/>
+                </svg>
+              }
+            }
+          </span>
+          <span class="metric-label">{{ metric.label }}</span>
+        </div>
+        <strong>{{ metric.value }}</strong>
+        <small>{{ metric.hint }}</small>
+      </article>
+    }
+  </div>
+
+  <div class="charts-grid">
+    <section class="panel sales-chart">
+      <div class="panel-head">
+        <div>
+          <h2>Daily Sales (This Week)</h2>
+          <p>Mar 16 - Mar 22, 2026</p>
+        </div>
+      </div>
+
+      <div class="chart-area">
+        <div class="y-ticks">
+          <span>$32k</span>
+          <span>$24k</span>
+          <span>$16k</span>
+          <span>$8k</span>
+          <span>$0k</span>
+        </div>
+        <div class="bars">
+          @for (point of weeklySales(); track point.day) {
+            <div class="bar-item">
+              <div class="bar-track">
+                <div class="bar-fill" [style.height]="barHeight(point.amount)"></div>
+              </div>
+              <span>{{ point.day }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="panel status-breakdown">
+      <div class="panel-head">
+        <h2>Order Status Breakdown</h2>
+      </div>
+
+      <div class="status-list">
+        @for (item of statusSummary(); track item.status) {
+          <div class="status-row">
+            <div class="status-meta">
+              <span class="status-pill" [attr.data-status]="item.status">
+                <span class="dot"></span>
+                {{ item.status }}
+              </span>
+              <strong>{{ item.count }} ({{ summaryPercent(item.count) }}%)</strong>
+            </div>
+            <div class="status-track">
+              <div class="status-fill" [attr.data-status]="item.status" [style.width]="summaryBarWidth(item.count)"></div>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+
+  <section class="panel table-panel">
+    <div class="table-toolbar">
+      <label class="search-control">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          type="text"
+          placeholder="Search orders or customers..."
+          [value]="searchTerm()"
+          (input)="onSearch($event)"
+        />
+      </label>
+
+      <div class="chips">
+        <button type="button" [class.active]="selectedStatus() === 'All'" (click)="setStatus('All')">All</button>
+        <button type="button" [class.active]="selectedStatus() === 'Completed'" (click)="setStatus('Completed')">Completed</button>
+        <button type="button" [class.active]="selectedStatus() === 'Processing'" (click)="setStatus('Processing')">Processing</button>
+        <button type="button" [class.active]="selectedStatus() === 'Pending'" (click)="setStatus('Pending')">Pending</button>
+        <button type="button" [class.active]="selectedStatus() === 'Shipped'" (click)="setStatus('Shipped')">Shipped</button>
+        <button type="button" [class.active]="selectedStatus() === 'Cancelled'" (click)="setStatus('Cancelled')">Cancelled</button>
+        <button type="button" [class.active]="selectedStatus() === 'Refunded'" (click)="setStatus('Refunded')">Refunded</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Items</th>
+            <th>Amount</th>
+            <th>Payment</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of filteredOrders(); track order.id) {
+            <tr>
+              <td class="order-id">#{{ order.id }}</td>
+              <td>
+                <div class="customer-cell">
+                  <strong>{{ order.customer }}</strong>
+                  <span>{{ order.email }}</span>
+                </div>
+              </td>
+              <td>{{ order.items }}</td>
+              <td class="amount">{{ formatCurrency(order.amount) }}</td>
+              <td>{{ order.payment }}</td>
+              <td>
+                <span class="status-pill" [attr.data-status]="order.status">
+                  <span class="dot"></span>
+                  {{ order.status }}
+                </span>
+              </td>
+              <td>{{ order.date }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="empty">No orders match your filters.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>
